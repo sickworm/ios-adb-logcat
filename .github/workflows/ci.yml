@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Test and check syntax
+        run: |
+          python -m unittest discover -s tests -v
+          python -m py_compile cli.py ios_adb_logcat.py package_registry.py manage.py
+          bash -n install.sh
+      - name: Verify package and command entry
+        run: |
+          python -m pip install .
+          ios-adb-logcat --help

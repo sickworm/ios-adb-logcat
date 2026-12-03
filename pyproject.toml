@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ios-adb-logcat"
+version = "0.1.0"
+description = "Show iPhone logs in Android Studio's native Logcat through a local ADB device"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "sickworm"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/sickworm/ios-adb-logcat"
+Repository = "https://github.com/sickworm/ios-adb-logcat"
+Issues = "https://github.com/sickworm/ios-adb-logcat/issues"
+
+[project.scripts]
+ios-adb-logcat = "cli:main"
+
+[tool.setuptools]
+py-modules = ["ios_adb_logcat", "package_registry", "cli"]
